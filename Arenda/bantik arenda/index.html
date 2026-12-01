@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Аренда торговых площадей</title>
+    <!-- Подключение шрифта Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --lenta-blue: #00338D;
+            --lenta-yellow: #FFD100;
+            --lenta-light-bg: #F4F6F9;
+            --text-dark: #1E252B;
+            --white: #FFFFFF;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            color: var(--text-dark);
+            background-color: var(--white);
+            line-height: 1.5;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        header {
+            background-color: var(--lenta-blue);
+            color: var(--white);
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+        }
+
+        @media (max-width: 768px) {
+            .header-inner {
+                flex-wrap: wrap;
+                gap: 15px;
+                padding: 12px 15px;
+            }
+
+            .logo {
+                font-size: 16px;
+            }
+
+            .btn-yellow {
+                padding: 8px 14px;
+                font-size: 14px;
+            }
+
+            .nav-links {
+                order: 3;
+                width: 100%;
+                justify-content: space-between;
+                border-top: 1px solid #eee;
+                padding-top: 10px;
+                gap: 10px;
+            }
+
+            .nav-links a {
+                font-size: 13px;
+            }
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 900;
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo span {
+            background-color: var(--lenta-yellow);
+            color: var(--lenta-blue);
+            padding: 2px 8px;
+            border-radius: 4px;
+        }
+
+        .nav-links a {
+            color: var(--white);
+            text-decoration: none;
+            margin-left: 25px;
+            font-weight: 500;
+        }
+
+        .btn-yellow {
+            background-color: var(--lenta-yellow);
+            color: var(--lenta-blue);
+            font-weight: 700;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            transition: transform 0.2s;
+        }
+
+        .btn-yellow:hover {
+            transform: scale(1.03);
+        }
+
+        .hero {
+            background: linear-gradient(135deg, var(--lenta-blue) 0%, #002266 100%);
+            color: var(--white);
+            padding: 70px 0;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .hero h1 {
+            font-size: 42px;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .hero-badge {
+            background-color: var(--lenta-yellow);
+            color: var(--lenta-blue);
+            font-weight: 800;
+            padding: 6px 12px;
+            border-radius: 4px;
+            display: inline-block;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            font-size: 14px;
+        }
+
+        @media (max-width: 768px) {
+            .hero {
+                padding: 35px 15px;
+            }
+
+            .hero-grid {
+                grid-template-columns: 1fr;
+                gap: 25px;
+            }
+
+            .hero-badge {
+                font-size: 13px;
+                padding: 5px 10px;
+                margin-bottom: 12px;
+                display: inline-block;
+            }
+
+            .hero h1 {
+                font-size: 26px;
+                line-height: 1.25;
+                margin-bottom: 15px;
+            }
+
+            .hero p {
+                font-size: 15px !important;
+                line-height: 1.5;
+                margin-bottom: 20px !important;
+            }
+
+            .hero .btn-yellow {
+                display: block;
+                width: 100%;
+                text-align: center;
+                padding: 14px;
+                box-sizing: border-box;
+            }
+
+            .hero .card {
+                padding: 20px 18px;
+            }
+
+            .hero .card h3 {
+                font-size: 19px !important;
+                margin-bottom: 15px;
+            }
+
+            .hero .card ul {
+                font-size: 14px !important;
+            }
+        }
+
+        .section {
+            padding: 60px 0;
+        }
+
+        .section-bg {
+            background-color: var(--lenta-light-bg);
+        }
+
+        .section-title {
+            font-size: 32px;
+            color: var(--lenta-blue);
+            margin-bottom: 40px;
+            text-align: center;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .card {
+            background: var(--white);
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 51, 141, 0.08);
+            border-top: 5px solid var(--lenta-blue);
+        }
+
+        .card.accent {
+            border-top-color: var(--lenta-yellow);
+        }
+
+        .card h3 {
+            color: var(--lenta-blue);
+            margin-top: 0;
+        }
+
+        .form-box {
+            background-color: var(--lenta-blue);
+            color: var(--white);
+            padding: 40px;
+            border-radius: 16px;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 14px;
+            border-radius: 6px;
+            border: none;
+            font-size: 16px;
+            box-sizing: border-box;
+        }
+
+        footer {
+            background-color: #001A4D;
+            color: #A3B8CC;
+            padding: 40px 0;
+            font-size: 14px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="container header-inner">
+            <div class="logo">
+                <span>БАНТИК</span> АРЕНДА
+            </div>
+            <nav class="nav-links">
+                <a href="#benefits">Преимущества</a>
+                <a href="#spaces">Форматы площадей</a>
+                <a href="#calculator">Условия</a>
+            </nav>
+            <a href="#apply" class="btn-yellow">Оставить заявку</a>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container hero-grid">
+            <div>
+                <div class="hero-badge">Высокий трафик с первого дня</div>
+                <h1>Торговые площади в прикассовой зоне и галерее гипермаркета</h1>
+                <p style="font-size: 18px; margin-bottom: 30px; opacity: 0.9;">
+                    Откройте свой магазин или точку услуг под одной крышей с федеральным ритейлером. Гарантированный
+                    поток лояльных покупателей 7 дней в неделю.
+                </p>
+                <a href="#spaces" class="btn-yellow">Выбрать помещение</a>
+            </div>
+            <div class="card" style="color: var(--text-dark);">
+                <h3 style="font-size: 22px;">Цифры, которые работают на вас</h3>
+                <ul style="list-style: none; padding: 0; font-size: 16px;">
+                    <li style="margin-bottom: 12px;">🛒 <strong>от 12 000 чеков</strong> в неделю в одном ТК</li>
+                    <li style="margin-bottom: 12px;">🚗 <strong>Бесплатная парковка</strong> на 500+ машиномест</li>
+                    <li style="margin-bottom: 12px;">⚡ <strong>Готовые коммуникации</strong> и охрана 24/7</li>
+                    <li>📍 <strong>Первая линия</strong> и удобная транспортная развязка</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section id="benefits" class="section">
+        <div class="container">
+            <h2 class="section-title">Почему выгодно размещаться у нас</h2>
+            <div class="grid-3">
+                <div class="card">
+                    <h3>Целевой поток клиентов</h3>
+                    <p>Покупатели приходят за регулярными покупками для дома и семьи и охотно заходят в сопутствующие
+                        магазины по пути к кассам.</p>
+                </div>
+                <div class="card accent">
+                    <h3>Прямой договор без посредников</h3>
+                    <p>Никаких скрытых комиссий. Прозрачная арендная ставка, понятные условия индексации и быстрое
+                        согласование вывески.</p>
+                </div>
+                <div class="card">
+                    <h3>Маркетинговая поддержка</h3>
+                    <p>Возможность размещения рекламы на внутреннем радио гипермаркета, фасаде здания и в прикассовой
+                        зоне.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="spaces" class="section section-bg">
+        <div class="container">
+            <h2 class="section-title">Доступные форматы площадей</h2>
+            <div class="grid-3">
+                <div class="card">
+                    <div class="hero-badge">От 4 до 15 м²</div>
+                    <h3>Островные павильоны</h3>
+                    <p>Идеально для кофе с собой, аксессуаров для смартфонов, оптики, ювелирных изделий и
+                        экспресс-услуг.</p>
+                    <p><strong>Ставка: от 2 500 ₽/м²</strong></p>
+                    <a href="#apply" class="btn-yellow"
+                        style="width: 100%; text-align: center; box-sizing: border-box;">Запросить план</a>
+                </div>
+                <div class="card accent">
+                    <div class="hero-badge">От 20 до 80 м²</div>
+                    <h3>Павильоны в галерее</h3>
+                    <p>Отдельные секции с витринным остеклением. Подходят для аптек, зоомагазинов, пекарен, салонов
+                        связи и одежды.</p>
+                    <p><strong>Ставка: от 1 800 ₽/м²</strong></p>
+                    <a href="#apply" class="btn-yellow"
+                        style="width: 100%; text-align: center; box-sizing: border-box;">Запросить план</a>
+                </div>
+                <div class="card">
+                    <div class="hero-badge">От 100 до 500 м²</div>
+                    <h3>Якорные зоны</h3>
+                    <p>Крупные помещения с отдельной зоной разгрузки для товаров для дома, детских магазинов, фитнеса
+                        или фуд-корта.</p>
+                    <p><strong>Ставка: индивидуально</strong></p>
+                    <a href="#apply" class="btn-yellow"
+                        style="width: 100%; text-align: center; box-sizing: border-box;">Запросить план</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="apply" class="section">
+        <div class="container">
+            <div class="form-box">
+                <h2 style="margin-top: 0; text-align: center;">Получите презентацию и поэтажный план</h2>
+                <p style="text-align: center; margin-bottom: 25px; opacity: 0.9;">
+                    Оставьте контакты — менеджер отдела аренды свяжется с вами в течение 2 часов и подберёт свободные
+                    лоты.
+                </p>
+                <form action="#" method="POST">
+                    <form action="#" method="POST">
+                        <div class="form-group">
+                            <input type="text" name="name" placeholder="Ваше имя и название компании" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="tel" name="phone" placeholder="8 (___) ___-__-__" required>
+                        </div>
+                        <div class="form-group">
+                            <select name="category">
+                                <option value="">Выберите профиль вашего бизнеса</option>
+                                <option value="food">Общепит / Кофе / Пекарня</option>
+                                <option value="pharmacy">Аптека / Оптика</option>
+                                <option value="services">Услуги (химчистка, ремонт, банки)</option>
+                                <option value="retail">Непродовольственный ритейл</option>
+                                <option value="other">Другое</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn-yellow" style="width: 100%; font-size: 18px;">Получить
+                            свободные площади</button>
+                    </form>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container" style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 20px;">
+            <div>
+                <strong style="color: var(--white); font-size: 16px;">Отдел коммерческой недвижимости</strong>
+                <div style="padding: 0px;">
+                    <p>Информация на сайте не является публичной офертой. <br>Все это является лишь проэктом для
+                        колледжа</br></p>
+                </div>
+            </div>
+            <div>
+                <img src="lenta-gipermarket.jpg" alt="lent"
+                    style="border-radius: 15px; width: 100%; height: auto; box-shadow: 0 4px 15px rgba(0, 51, 141, 0.08); border-top: 5px solid var(--lenta-yellow);">
+            </div>
+        </div>
+    </footer>
+</body>
+
+</html>
